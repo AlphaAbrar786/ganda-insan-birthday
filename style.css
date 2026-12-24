@@ -618,3 +618,9 @@ footer span {
   #finalSurprise h1 { font-size: 25px; }
   .finalWish { font-size: 17px; }
 }
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
