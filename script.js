@@ -239,3 +239,73 @@ function ambientSparkles() {
 
 ambientSparkles();
 
+const celebrateBtn = document.getElementById("celebrateBtn");
+const cakeStage = document.getElementById("cakeStage");
+const cutStage = document.getElementById("cutStage");
+const wishStage = document.getElementById("wishStage");
+const blowBtn = document.getElementById("blowBtn");
+const cutBtn = document.getElementById("cutBtn");
+const candleMessage = document.getElementById("candleMessage");
+
+celebrateBtn.addEventListener("click", () => {
+  celebrateBtn.classList.add("hidden");
+  cakeStage.classList.remove("hidden");
+});
+
+const candles = document.querySelectorAll(".candle");
+
+candles.forEach(candle => {
+  candle.addEventListener("click", () => {
+    candle.classList.add("off");
+    checkCandles();
+  });
+});
+
+blowBtn.addEventListener("click", () => {
+  candles.forEach(candle => candle.classList.add("off"));
+  checkCandles();
+});
+
+function checkCandles() {
+  const remaining = document.querySelectorAll(".candle:not(.off)").length;
+
+  if (remaining === 0) {
+    candleMessage.innerHTML = "Wish granted! ✨❤️";
+    blowBtn.classList.add("hidden");
+
+    setTimeout(() => {
+      cakeStage.classList.add("hidden");
+      cutStage.classList.remove("hidden");
+    }, 1800);
+  } else {
+    candleMessage.innerHTML =
+      `Only ${remaining} candle(s) left! 🕯️`;
+  }
+}
+
+cutBtn.addEventListener("click", () => {
+  cutBtn.innerHTML = "Cake Cutting... 🎂";
+  cutBtn.disabled = true;
+
+  document.querySelector(".cutCake").innerHTML = "🍰";
+
+  setTimeout(() => {
+    cutStage.classList.add("hidden");
+    wishStage.classList.remove("hidden");
+
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement("div");
+      heart.innerHTML = ["❤️", "💖", "🎉", "✨", "💕"][Math.floor(Math.random() * 5)];
+      heart.style.position = "fixed";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = "-30px";
+      heart.style.fontSize = "25px";
+      heart.style.zIndex = "9999";
+      heart.style.pointerEvents = "none";
+      heart.style.animation = `fall ${2 + Math.random() * 3}s linear forwards`;
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  }, 1500);
+});
