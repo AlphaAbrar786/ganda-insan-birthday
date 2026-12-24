@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Ganda Insan ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="ambient"></div>
+<div id="particles"></div>
+<div id="confetti"></div>
+
+<!-- INTRO SCREEN -->
+
+<section class="intro-screen" id="intro">
+  <div class="intro-card">
+
+    <span class="tiny-label">
+      A SPECIAL DAY • 25 DECEMBER
+    </span>
+
+    <div class="intro-heart">💗</div>
+
+    <h1>Someone's<br><span>Birthday!</span></h1>
+
+    <p>
+      And that someone is my favourite<br>
+      <strong>Ganda Insan 😂❤️</strong>
+    </p>
+
+    <button class="main-btn" onclick="openBirthday()">
+      Open Your Surprise ♡
+    </button>
+
+    <div class="bottom-note">
+      Made with a little love & lots of pagalpan
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+
+<main id="main" class="hidden">
+
+<header class="hero">
+
+  <div class="hero-badge">
+    ✨ THE 25 DECEMBER SPECIAL ✨
+  </div>
+
+  <div class="hero-cake">🎂</div>
+
+  <p class="small-heading">
+    TODAY IS ALL ABOUT YOU
+  </p>
+
+  <h1>
+    Happy Birthday<br>
+    <span class="gradient-text">Ganda Insan!</span>
+  </h1>
+
+  <p class="hero-text">
+    Aaj tumhara special day hai, pagal! 😂<br>
+    Get ready for love, roast and birthday magic ❤️
+  </p>
+
+  <button class="main-btn" onclick="scrollToSection('birthdayWish')">
+    Let's Begin ↓
+  </button>
+
+</header>
+
+<!-- BIRTHDAY WISH -->
+
+<section class="glass section" id="birthdayWish">
+
+  <span class="section-tag">01 / A LITTLE WISH</span>
+
+  <h2>For Your Beautiful Soul 💗</h2>
+
+  <p>
+    Happy Birthday to the most annoying, dramatic,
+    cute and unforgettable person! 😂
+  </p>
+
+  <p>
+    Allah tumhari zindagi khushiyon se bhar de,
+    tumhari har dua qabool ho aur tumhein har woh
+    cheez mile jo tumhare dil ko sukoon de.
+  </p>
+
+  <p>
+    May your smile stay forever, your dreams come true,
+    and your life be filled with beautiful memories.
+  </p>
+
+  <div class="wish-end">
+    You deserve all the happiness in the world. ❤️
+  </div>
+
+</section>
+
+<!-- ROAST -->
+
+<section class="glass section roast">
+
+  <span class="section-tag">02 / THE BIRTHDAY ROAST</span>
+
+  <div class="roast-icon">👑</div>
+
+  <h2>Birthday Queen<br>Or Drama Machine? 😂</h2>
+
+  <p>
+    Aaj tum ek saal aur bari ho gayi...
+    Lekin harkatein abhi bhi 5 saal ke bachay wali hain. 😭
+  </p>
+
+  <p>
+    Tumhare nakhre itne hain ke cake bhi tumse
+    pooch kar cut hoga. 😂
+  </p>
+
+  <p>
+    You're not getting older,
+    you're becoming a more expensive version of pagalpan.
+  </p>
+
+  <button class="soft-btn" onclick="roastMe()">
+    Roast Me Again 😂
+  </button>
+
+  <p id="roastResult" class="response"></p>
+
+</section>
+
+<!-- LOVE LETTER -->
+
+<section class="glass section letter-section">
+
+  <span class="section-tag">03 / SOMETHING FROM THE HEART</span>
+
+  <div class="letter-icon">💌</div>
+
+  <h2>A Little Letter<br>Just For You</h2>
+
+  <p>
+    Some things are better said from the heart...
+  </p>
+
+  <button class="main-btn" onclick="openLetter()">
+    Read My Letter 💖
+  </button>
+
+  <div id="letter" class="letter hidden">
+    <p id="letterText"></p>
+  </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="glass section quiz">
+
+  <span class="section-tag">04 / BIRTHDAY QUIZ</span>
+
+  <h2>Let's Test Your Brain 😂</h2>
+
+  <p>
+    Who is the biggest Ganda Insan in this world?
+  </p>
+
+  <div class="quiz-options">
+
+    <button onclick="quizAnswer(0)">
+      A Perfect Angel 😇
+    </button>
+
+    <button onclick="quizAnswer(1)">
+      Ganda Insan 😂
+    </button>
+
+    <button onclick="quizAnswer(2)">
+      A Drama Queen 👑
+    </button>
+
+  </div>
+
+  <div id="quizResult" class="response"></div>
+
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section class="final-section">
+
+  <div class="final-stars">✨ 🎀 ✨</div>
+
+  <p class="small-heading">ONE LAST SURPRISE</p>
+
+  <h2>
+    Make A Wish,<br>
+    <span class="gradient-text">Birthday Girl!</span>
+  </h2>
+
+  <p>
+    Close your eyes, make a wish<br>
+    and tap the magic button. ❤️
+  </p>
+
+  <button class="magic-btn" onclick="birthdayMagic()">
+    ✨ Birthday Magic ✨
+  </button>
+
+  <div id="finalMessage"></div>
+
+</section>
+
+<footer>
+
+  <div class="footer-heart">♡</div>
+
+  <p>
+    Made with love for one special<br>
+    <strong>Ganda Insan 😂❤️</strong>
+  </p>
+
+  <span>25 DECEMBER • YOUR SPECIAL DAY</span>
+
+</footer>
+
+</main>
+
+<!-- MUSIC BUTTON -->
+
+<button id="musicButton" class="music-btn hidden" onclick="toggleMusic()">
+  ♫ Music ON
+</button>
+
+<!-- YOUR MUSIC FILE -->
+
+<audio id="birthdayMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
